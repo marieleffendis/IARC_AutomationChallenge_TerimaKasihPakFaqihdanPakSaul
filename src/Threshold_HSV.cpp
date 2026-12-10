@@ -4,11 +4,11 @@
 #include <Pins.hpp>
 
 HsvRange g_rng[3] = {
-  {170, 10, 110, 255, 60, 255},
-  { 40, 85,  90, 255, 120, 255},
-  { 95, 130, 100, 255, 50, 255}
+  {170, 10, 110, 255, 60, 255},   // Merah
+  { 20, 35, 100, 255, 100, 255},  // Kuning
+  { 40, 85,  90, 255, 120, 255}   // Hijau
 };
-const uint16_t COLOR565[3] = {0xF800, 0x07E0, 0x001F};
+const uint16_t COLOR565[3] = {0xF800, 0xFFE0, 0x07E0};  // Merah, Kuning, Hijau
 
 volatile int g_view = 1;
 volatile uint32_t g_area[3] = {0, 0, 0};

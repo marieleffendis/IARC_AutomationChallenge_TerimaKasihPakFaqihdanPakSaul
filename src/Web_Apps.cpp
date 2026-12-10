@@ -16,19 +16,19 @@ select{font-size:15px}
 #st{font-size:14px;margin-top:4px;line-height:1.5}
 pre{background:#eee;padding:8px;font-size:13px;overflow:auto}
 </style></head><body>
-<h3>ESP32 HSV Tuner: Merah / Hijau / Biru</h3>
+<h3>ESP32 HSV Tuner: Merah / Kuning / Hijau</h3>
 <img id="v"><div id="st">...</div>
 <label>Tampilan
 <select id="view"><option value="0">Asli</option><option value="1" selected>Overlay (semua warna)</option><option value="2">Mask berwarna</option></select>
 </label>
 <label>Warna yang di-tuning
-<select id="col"><option value="0">Merah</option><option value="1">Hijau</option><option value="2">Biru</option></select>
+<select id="col"><option value="0">Merah</option><option value="1">Kuning</option><option value="2">Hijau</option></select>
 </label>
 <div id="sl"></div>
 <pre id="out"></pre>
 <script>
-const NM=['Merah','Hijau','Biru'];
-const R=[[170,10,110,255,60,255],[40,85,90,255,120,255],[95,130,100,255,50,255]];
+const NM=['Merah','Kuning','Hijau'];
+const R=[[170,10,110,255,60,255],[20,35,100,255,100,255],[40,85,90,255,120,255]];
 const K=['hmin','hmax','smin','smax','vmin','vmax'];
 const SL=[['hmin','H min',0,179],['hmax','H max',0,179],['smin','S min',0,255],['smax','S max',0,255],['vmin','V min',0,255],['vmax','V max',0,255]];
 const CAM=[['aec','Eksposur (AEC)',0,1200,600],['gain','Gain',0,30,10]];
@@ -38,7 +38,7 @@ const row=(a,val)=>'<label>'+a[1]+': <b id="'+a[0]+'v">'+val+'</b><input type="r
 $('sl').innerHTML=SL.map((a,i)=>row(a,R[0][i])).join('')+CAM.map(a=>row(a,a[4])).join('')+'<label><input type="checkbox" id="awb" checked> Auto white balance</label>';
 function lab(){
   SL.concat(CAM).forEach(a=>$(a[0]+'v').textContent=$(a[0]).value);
-  $('out').textContent='static HsvRange g_rng[3] = {  // merah, hijau, biru\n'+R.map(r=>'  {'+r.join(', ')+'}').join(',\n')+'\n};';
+  $('out').textContent='static HsvRange g_rng[3] = {  // merah, kuning, hijau\n'+R.map(r=>'  {'+r.join(', ')+'}').join(',\n')+'\n};';
 }
 function sendC(i){fetch('/set?c='+i+'&'+K.map((k,j)=>k+'='+R[i][j]).join('&'));}
 function sendCam(){fetch('/set?aec='+$('aec').value+'&gain='+$('gain').value+'&view='+$('view').value+'&awb='+($('awb').checked?1:0));}
